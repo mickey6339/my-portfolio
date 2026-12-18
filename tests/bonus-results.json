@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-18T14:17:12.558Z",
+  "base": "http://127.0.0.1:4174/",
+  "results": [
+    {
+      "name": "System dark theme without saved preference",
+      "status": "PASS"
+    },
+    {
+      "name": "Typing progresses then completes",
+      "status": "PASS"
+    },
+    {
+      "name": "System theme changes followed, manual preference preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "About circular face photo loaded",
+      "status": "PASS"
+    },
+    {
+      "name": "Language filters including uncategorized and reset",
+      "status": "PASS"
+    },
+    {
+      "name": "Reduced motion skips typing",
+      "status": "PASS"
+    },
+    {
+      "name": "Formspree mock submit, no double send, success and reset",
+      "status": "PASS"
+    },
+    {
+      "name": "Formspree mock failure retains content and permits retry",
+      "status": "PASS"
+    },
+    {
+      "name": "Real email delivery and Formspree dashboard receipt",
+      "status": "PENDING",
+      "reason": "User must create verified Formspree form endpoint. Mock tests are not actual email evidence."
+    }
+  ]
+}

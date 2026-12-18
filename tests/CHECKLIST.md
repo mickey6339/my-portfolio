@@ -78,7 +78,14 @@
 - [x] VS Code Live Server 확장 v5.7.10 설치 — CLI 설치 성공 확인, .vscode 설정 준비
 - [ ] VS Code 내부 Live Server 실제 실행 — 실제 VS Code가 Restricted Mode이고 Live Server 명령이 나타나지 않음. Python HTTP 서버와 실제 배포 주소 검증으로 대체했으나 이 항목은 완료로 표시하지 않음
 - [x] 실제 VS Code 개발 화면 캡처 — screenshots/vscode-development.png, 폴더·HTML·CSS/JS 연결·defer 확인. Live Server 실행 증빙과 구분
-- [ ] 선택 과제 — 기본과제 이후 진행 예정, 현재 완료 표시하지 않음
+- [x] About 자기소개와 원형 프로필 이미지 함께 배치 — 실제 이미지 로드와 캡처 확인
+- [x] 간격 CSS 변수 실제 활용 — About 사진 여백·필터 간격에 var(--space) 사용
+- [x] 언어별 프로젝트 필터 — 전체/JavaScript/기타 전환 검사, bonus-results.json
+- [x] 타이핑 효과 — 중간 문자열과 완성 문자열 검사, 움직임 줄이기 즉시 표시 검사
+- [x] 시스템 테마 감지 — 저장값 없는 dark/light, 시스템 변경, 수동 선택 우선·reload 검사
+- [x] 이메일 전송 코드 모의 성공·실패·중복 클릭 방지 — mock 요청만 사용, 실제 메일 전송 아님
+- [ ] Formspree 공개 폼 주소 연결 — 사용자 계정·이메일 인증 및 폼 생성 필요
+- [ ] 실제 전송·메일 수신·Formspree 접수 내역과 증빙 — 연결 후 확인 필요
 - [x] 데스크톱·모바일·다크 스크린샷 파일 확보
 - [x] README와 페이지에서 스크린샷 링크 사용
 - [x] 스크린샷 입력 필드에 개인정보·토큰·비밀번호를 넣지 않음
