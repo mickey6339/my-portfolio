@@ -15,13 +15,6 @@ const projectStatus = $('#projects-status');
 const retryButton = $('#retry-projects');
 const topButton = $('#back-to-top');
 const form = $('#contact-form');
-const configuredEndpoint = window.PORTFOLIO_CONFIG?.formspreeEndpoint || '';
-const mailEndpoint = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(configuredEndpoint) ? configuredEndpoint : '';
-let sending = false;
-if (mailEndpoint) {
-  $('.contact-note p').textContent = '제출하면 이름·이메일·메시지가 Formspree를 통해 전달됩니다. 비밀번호 등 민감한 정보는 입력하지 마세요.';
-  $('#contact-form button[type="submit"]').textContent = '메시지 보내기';
-}
 const fields = ['name', 'email', 'message'];
 const storageGet = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
 const storageSet = (key, value) => { try { localStorage.setItem(key, value); } catch { /* 저장이 제한되어도 현재 화면은 동작합니다. */ } };
@@ -195,34 +188,12 @@ fields.forEach((field) => {
     renderField(field);
   });
 });
-form.addEventListener('submit', async (event) => {
+form.addEventListener('submit', (event) => {
   event.preventDefault();
-  if (sending) return;
   fields.forEach((field) => { state.form.values[field] = $(`#${field}`).value; state.form.errors[field] = validateField(field); renderField(field); });
   const invalid = fields.filter((field) => state.form.errors[field]);
   state.form.submitted = invalid.length === 0;
   $('#form-status').textContent = state.form.submitted ? '입력 확인이 완료되었습니다. 실습용 폼이므로 실제 전송되지는 않았습니다.' : '입력 내용을 다시 확인해 주세요.';
   if (invalid.length) $(`#${invalid[0]}`).focus();
-  if (invalid.length || !mailEndpoint) return;
-  state.form.submitted = false;
-  sending = true;
-  const submitButton = $('#contact-form button[type="submit"]');
-  submitButton.disabled = true;
-  form.setAttribute('aria-busy', 'true');
-  $('#form-status').textContent = '메시지를 보내는 중입니다.';
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
-  try {
-    const response = await fetch(mailEndpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: controller.signal });
-    if (!response.ok) throw new Error('전송하지 못했습니다. 잠시 후 다시 시도해 주세요.');
-    state.form.submitted = true;
-    $('#form-status').textContent = '메시지가 정상 접수되었습니다. 감사합니다.';
-    form.reset();
-    fields.forEach((field) => { state.form.values[field] = ''; state.form.errors[field] = ''; renderField(field); });
-  } catch (error) {
-    $('#form-status').textContent = error.name === 'AbortError' ? '응답 시간이 초과되어 접수 여부를 확인할 수 없습니다. 중복 전송 전 확인해 주세요.' : error.message || '전송 중 오류가 발생했습니다. 연결을 확인해 주세요.';
-  } finally {
-    clearTimeout(timeout); sending = false; submitButton.disabled = false; form.setAttribute('aria-busy', 'false');
-  }
 });
 $('#year').textContent = String(new Date().getFullYear());

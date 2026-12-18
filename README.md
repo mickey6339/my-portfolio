@@ -101,27 +101,37 @@ Hero는 인사말과 프로젝트 CTA, About은 확정한 자기소개, Skills�
 
 ## 선택 과제와 배운 점
 
-언어별 필터·타이핑 효과·시스템 테마 감지를 구현하고 실제 Chrome에서 검사했습니다. 실제 이메일 전송은 연결 코드를 준비했지만 Formspree 계정과 폼 주소를 기다리는 중이므로 미완료입니다.
+가입 없이 진행하기로 확정했습니다. 언어별 필터·타이핑 효과를 선택과제로 구현했고, 시스템 테마 감지도 추가로 유지했습니다. 실제 이메일 전송은 선택 범위에서 제외했으며 문의 폼은 입력 검증과 성공 안내만 제공합니다.
 
 | 선택 기능 | 동작과 검증 | 증빙 |
 | --- | --- | --- |
 | 언어 필터 | `state.projectFilter` 변경 → `array.filter()` → 목록 갱신. 전체·언어별·기타를 검사하며 추가 API 요청은 하지 않음 | [필터 화면](screenshots/bonus-language-filter.png) |
 | 타이핑 | 첫 인사말을 setTimeout으로 100ms마다 한 글자씩 표시, 처음 300ms 대기. 낭독기에는 완성 문장을 제공하고 움직임 줄이기에서는 즉시 표시 | [타이핑 도중 화면](screenshots/bonus-typing.png) |
 | 시스템 테마 | 저장값이 없으면 시스템 설정 적용, 시스템 변경 반영, 수동 선택과 새로고침 우선순위 검사 | [시스템 라이트](screenshots/bonus-system-light.png) · [시스템 다크](screenshots/bonus-system-dark.png) |
-| 실제 이메일 | Formspree POST 연동 코드, 전송 중 버튼 비활성화·15초 제한·오류 후 내용 유지. 성공/실패는 모의 응답으로만 검사, 실제 수신 미확인 | [검증 결과](tests/bonus-results.json) |
+| 문의 폼 | 외부 전송 없이 입력 검증과 성공 안내만 제공 | [검증 결과](tests/bonus-results.json) |
 
-선택 기능의 상태별 증빙은 재현 가능한 모의 GitHub 데이터와 브라우저 시스템 테마 설정으로 촬영했습니다. 실제 저장소 화면은 기존 데스크톱·모바일·다크 전체 캡처에서 확인할 수 있습니다. 모의 이메일 검증을 실제 전송 증거로 표시하지 않았습니다. 추가 [About 사진 배치](screenshots/about-profile.png)도 확인할 수 있습니다.
+선택 기능의 상태별 증빙은 재현 가능한 모의 GitHub 데이터와 브라우저 시스템 테마 설정으로 촬영했습니다. 실제 저장소 화면은 기존 데스크톱·모바일·다크 전체 캡처에서 확인할 수 있습니다. 추가 [About 사진 배치](screenshots/about-profile.png)도 확인할 수 있습니다.
 
-### Formspree 연결 절차 — 아직 수신 계정 설정 필요
+### 프로젝트 언어별 필터링 원리
 
-1. [Formspree](https://formspree.io/)에 본인이 가입·로그인하고 이메일을 인증합니다.
-2. New Form을 선택해 폼 이름과 수신 이메일을 설정합니다.
-3. 생성된 공개 폼 주소 `https://formspree.io/f/폼ID`를 확인합니다. 비밀번호나 API 토큰은 코드나 채팅에 넣지 않습니다.
-4. `js/config.js`의 `formspreeEndpoint`에 그 주소를 넣습니다. 빈 값일 때는 현재 입력 확인용 모드로 동작합니다.
-5. 연결하면 버튼이 ‘메시지 보내기’로 바뀌고 이름·이메일·메시지가 Formspree로 전달된다는 안내가 표시됩니다.
-6. 본인이 승인한 테스트 내용으로 실제 제출하고 수신 메일과 Formspree 대시보드 접수를 각각 확인합니다. 성공 메시지만으로 메일함 도착을 보장하지 않습니다.
-7. 전송 성공 화면과 대시보드 증빙에서 이메일·개인 메시지를 가린 뒤 제출용으로 보관합니다. 이 단계는 아직 수행하지 않았습니다.
+`loadProjects()`가 가져온 공개 저장소 최대 6개를 `state.projects.items`에 보관합니다. 각 저장소의 `language`로 버튼을 만들고 값이 없으면 ‘기타’로 분류합니다. 버튼 클릭 이벤트는 `data-language`를 읽어 `state.projectFilter`를 바꾼 다음 `renderProjects()`를 호출합니다.
 
-연동 기준은 [Formspree 공식 HTML 폼 안내](https://formspree.io/html/)를 참고했습니다. 외부 JS 라이브러리 없이 fetch와 FormData를 사용합니다.
+```javascript
+state.projectFilter = button.dataset.language;
+renderProjects();
+// renderProjects 안에서 원본 배열을 변경하지 않고 조건에 맞는 새 배열을 만듭니다.
+const visibleItems = items.filter((repo) =>
+  state.projectFilter === 'all' ||
+  (repo.language || '기타') === state.projectFilter
+);
+```
+
+`visibleItems.map(...).join('')`으로 카드 HTML을 다시 만들고 `innerHTML`에 반영합니다. 전체 버튼은 모든 항목을 보여주며 `aria-pressed`로 선택 상태도 갱신합니다. **버튼 클릭 → 필터 상태 변경 → filter → 카드 재렌더링** 흐름이고, 필터 클릭 자체는 API를 다시 호출하지 않습니다.
+
+### Hero 타이핑 효과 원리
+
+`fullGreeting`에 완성 문장을 보관하고 `position`으로 현재 글자 위치를 기억합니다. 첫 실행은 `setTimeout(typeNext, 300)`으로 300ms 뒤 시작합니다. `typeNext()`는 `slice(0, ++position)`으로 한 글자를 더한 문자열을 `textContent`에 넣고, 끝나지 않았으면 `setTimeout(typeNext, 100)`으로 다음 실행을 예약합니다. 따라서 setInterval 대신 재귀적으로 예약하는 setTimeout을 사용합니다. 마지막 글자에서는 재예약하지 않고 커서 클래스를 제거합니다.
+
+**타이머 실행 → 위치 증가 → 일부 문자열 선택 → DOM textContent 변경 → 다음 실행 예약**의 흐름입니다. 타이머의 100ms는 최소 예약 간격이어서 브라우저 상황에 따라 실제 간격은 달라질 수 있습니다. 화면 낭독기에는 완성 문장을 제공하며, `prefers-reduced-motion` 설정에서는 애니메이션을 생략합니다. 실행 도중 움직임 줄이기가 켜져도 clearTimeout으로 남은 타이머를 취소하고 완성 문장을 표시합니다.
 
 이 프로젝트에서는 버튼 하나의 동작도 이벤트, 상태, DOM 업데이트로 나눌 수 있음을 코드로 확인할 수 있습니다. 비동기 요청은 성공뿐 아니라 기다림·실패·빈 결과도 설계해야 합니다. 아래 학습 소감은 제출 전에 직접 경험한 내용으로 검토해 주세요. AI 사전평가 통과를 보장하지 않으며 실제 구현과 검증 근거로 확인합니다.
