@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18T14:19:29.876Z",
+  "date": "2026-12-18T14:24:06.420Z",
   "base": "https://mickey6339.github.io/my-portfolio/",
   "results": [
     {
@@ -27,17 +27,13 @@
       "status": "PASS"
     },
     {
-      "name": "Formspree mock submit, no double send, success and reset",
+      "name": "Contact remains validation only with no outbound submission",
       "status": "PASS"
     },
     {
-      "name": "Formspree mock failure retains content and permits retry",
-      "status": "PASS"
-    },
-    {
-      "name": "Real email delivery and Formspree dashboard receipt",
-      "status": "PENDING",
-      "reason": "User must create verified Formspree form endpoint. Mock tests are not actual email evidence."
+      "name": "Actual email delivery",
+      "status": "EXCLUDED",
+      "reason": "User selected no-signup scope. Contact validates input only."
     }
   ]
 }
