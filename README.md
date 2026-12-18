@@ -13,13 +13,15 @@
 
 [데스크톱 화면](screenshots/desktop.png) · [모바일 화면](screenshots/mobile.png) · [다크 모드 화면](screenshots/dark.png)
 
+[VS Code 개발 화면](screenshots/vscode-development.png) — 실제 프로젝트 폴더, HTML 구조와 CSS/JS 연결, defer를 확인할 수 있습니다. 이 캡처는 코드 작성 환경의 증빙이며 Live Server 실행 증빙은 아닙니다.
+
 ![첫 화면 미리보기](screenshots/hero-preview.png)
 
 전체 화면 3장은 위 링크를 눌러 확인할 수 있습니다. README에는 첫 화면만 표시해 긴 스크롤을 줄였습니다.
 
 ## 개발 환경과 실행
 
-VS Code와 Live Server 확장 v5.7.10 설치를 확인했습니다. 폴더를 연 뒤 `index.html`에서 **Open with Live Server**로 실행합니다. `.vscode/`에 추천 확장과 로컬 5500번 포트 설정을 준비했습니다. 이번 자동 검증은 Python HTTP 서버와 Chrome을 사용했으며 VS Code 내부에서 Live Server를 실행하는 단계는 아직 확인하지 않았습니다.
+VS Code와 Live Server 확장 v5.7.10 설치를 확인했습니다. `.vscode/`에 추천 확장과 로컬 5500번 포트 설정을 준비했습니다. 실제 VS Code 창은 Restricted Mode이며 명령 팔레트에서 Live Server 명령이 나타나지 않았습니다. 따라서 VS Code 내부 Live Server 실행은 미확인으로 남깁니다. 사용자가 프로젝트 신뢰 여부를 직접 판단한 뒤 실행 가능한 상태에서 `index.html`의 **Open with Live Server**를 사용해 확인할 수 있습니다. 이번 자동 검증은 Python HTTP 서버와 실제 배포 주소를 Chrome에서 사용했습니다.
 
 ```powershell
 python -m http.server 4174 --bind 127.0.0.1

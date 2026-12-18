@@ -64,6 +64,7 @@
 ## 브라우저 및 배포
 
 - [x] 설치된 Chrome 확인 — 159.0.8154.110에서 테스트. 설치 버전이 배포 채널의 최신인지 별도 업데이트 확인은 하지 않음
+- [ ] Chrome 업데이트 화면에서 최신 버전 여부 확인 — 설치된 실제 Chrome에서 기능 검사는 완료했으나 업데이트 조회는 미실시
 - [x] 데스크톱 화면 — screenshots/desktop.png
 - [x] 모바일 화면 — screenshots/mobile.png
 - [x] 라이트·다크 — screenshots/desktop.png, dark.png
@@ -75,7 +76,8 @@
 ## 별도 확인 및 제외
 
 - [x] VS Code Live Server 확장 v5.7.10 설치 — CLI 설치 성공 확인, .vscode 설정 준비
-- [ ] VS Code 내부 Live Server 실제 실행 — 이번 브라우저 검증은 Python HTTP 서버를 사용함
+- [ ] VS Code 내부 Live Server 실제 실행 — 실제 VS Code가 Restricted Mode이고 Live Server 명령이 나타나지 않음. Python HTTP 서버와 실제 배포 주소 검증으로 대체했으나 이 항목은 완료로 표시하지 않음
+- [x] 실제 VS Code 개발 화면 캡처 — screenshots/vscode-development.png, 폴더·HTML·CSS/JS 연결·defer 확인. Live Server 실행 증빙과 구분
 - [ ] 선택 과제 — 기본과제 이후 진행 예정, 현재 완료 표시하지 않음
 - [x] 데스크톱·모바일·다크 스크린샷 파일 확보
 - [x] README와 페이지에서 스크린샷 링크 사용
