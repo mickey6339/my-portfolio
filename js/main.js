@@ -120,6 +120,11 @@ loadProjects();
 const validateField = (field) => {
   const value = state.form.values[field].trim();
   if (!value) return { name: '이름을 입력해 주세요.', email: '이메일을 입력해 주세요.', message: '메시지를 입력해 주세요.' }[field];
+  if (field === 'name') {
+    const letters = value.match(/\p{L}/gu) || [];
+    if (letters.length < 2 || value.length > 80) return '이름은 글자 2개 이상, 전체 80자 이하로 입력해 주세요.';
+    if (/[ㄱ-ㅎㅏ-ㅣ]/u.test(value) || !/^\p{L}[\p{L}\p{M}]*(?:[ '\u2019-]\p{L}[\p{L}\p{M}]*)*$/u.test(value)) return '이름은 완성된 문자로 입력해 주세요. 숫자와 특수기호는 사용할 수 없습니다. 공백·하이픈·작은따옴표는 이름 사이에 사용할 수 있습니다.';
+  }
   if (field === 'email' && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || $('#email').validity.typeMismatch)) return '올바른 이메일 형식으로 입력해 주세요.';
   return '';
 };

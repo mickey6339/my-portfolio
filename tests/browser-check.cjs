@@ -86,6 +86,20 @@ const fixture = [{ name: 'mission3', description: 'AI 계산 원리를 배우는
       await page.locator('#name').fill(''); await page.locator('#email').fill(''); await page.locator('#message').fill('');
       await page.reload(); await page.waitForSelector('.project-card');
     });
+    await check('Name format errors and recovery for international names',async()=>{
+      for(const name of ['123','은희123','@@','ㄱㄴ','이','-Eunhee','Eunhee--Lee']) {
+        await page.locator('#name').fill(name);
+        assert.ok((await page.locator('#name-error').textContent()).length,name);
+      }
+      for(const name of ['이은희','Eunhee Lee','Anne-Marie','O’Neil','Élodie']) {
+        await page.locator('#name').fill(name);
+        assert.equal(await page.locator('#name-error').textContent(),'',name);
+      }
+      await page.locator('#name').fill('123');await page.locator('#email').fill('test@example.com');await page.locator('#message').fill('테스트 메시지');
+      await page.locator('#contact-form button').click();
+      assert.ok(!(await page.locator('#form-status').textContent()).includes('완료'));
+      await page.reload();await page.waitForSelector('.project-card');
+    });
     await check('API 403 error, retry then empty state',async()=>{
       await page.evaluate(()=>localStorage.removeItem('portfolio-repos-mickey6339-v1'));
       await page.unroute('https://api.github.com/**');
@@ -113,6 +127,7 @@ const fixture = [{ name: 'mission3', description: 'AI 계산 원리를 배우는
     await revealAll();
     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForTimeout(700);
     await page.screenshot({path:path.join(root,'screenshots/desktop.png'),fullPage:true});
+    await page.screenshot({path:path.join(root,'screenshots/hero-preview.png'),fullPage:false});
     await page.setViewportSize({width:390,height:844});await revealAll();await page.screenshot({path:path.join(root,'screenshots/mobile.png'),fullPage:true});
     await page.setViewportSize({width:1440,height:1000});await page.locator('#theme-toggle').click();await page.waitForTimeout(400);await page.screenshot({path:path.join(root,'screenshots/dark.png'),fullPage:true});
     assert.deepEqual(errors,[]);results.push({name:'No uncaught JavaScript errors',status:'PASS'});

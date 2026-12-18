@@ -13,9 +13,9 @@
 
 [데스크톱 화면](screenshots/desktop.png) · [모바일 화면](screenshots/mobile.png) · [다크 모드 화면](screenshots/dark.png)
 
-![데스크톱](screenshots/desktop.png)
-![모바일](screenshots/mobile.png)
-![다크 모드](screenshots/dark.png)
+![첫 화면 미리보기](screenshots/hero-preview.png)
+
+전체 화면 3장은 위 링크를 눌러 확인할 수 있습니다. README에는 첫 화면만 표시해 긴 스크롤을 줄였습니다.
 
 ## 개발 환경과 실행
 
@@ -67,7 +67,7 @@ Hero는 인사말과 프로젝트 CTA, About은 확정한 자기소개, Skills�
 
 ## 폼 검증
 
-이름·이메일·메시지는 공백만 입력해도 필수값 오류입니다. 이메일은 정규식과 type=email의 typeMismatch를 함께 확인합니다. input 이벤트는 state.form.values와 errors를 바꾸고 해당 필드 아래 오류와 aria-invalid를 갱신합니다. submit에서는 모든 필드를 다시 검사하고 첫 오류에 포커스를 이동합니다. 정상 입력은 성공 안내를 보여줍니다. **실제 이메일을 전송하지 않는 실습용 폼**임을 화면과 성공 메시지에 명시했습니다. 입력값은 LocalStorage나 서버에 저장하지 않습니다.
+이름·이메일·메시지는 공백만 입력해도 필수값 오류입니다. 이름은 문자 2개 이상, 전체 80자 이하로 제한하고 숫자·불필요한 기호·한글 자모만 있는 입력을 거부합니다. 한글·영문 등 각 언어의 문자와 이름 사이 공백·하이픈·작은따옴표를 허용합니다. 예를 들어 `이은희`, `Eunhee Lee`, `Anne-Marie`, `O’Neil`은 허용하고 `123`, `은희123`, `@@`, `ㄱㄴ`은 오류입니다. 실제 본명이나 이름의 철자가 맞는지 확인하는 기능은 아닙니다. 이메일은 정규식과 type=email의 typeMismatch를 함께 확인합니다. input 이벤트는 state.form.values와 errors를 바꾸고 해당 필드 아래 오류와 aria-invalid를 갱신합니다. submit에서는 모든 필드를 다시 검사하고 첫 오류에 포커스를 이동합니다. 정상 입력은 성공 안내를 보여줍니다. **실제 이메일을 전송하지 않는 실습용 폼**임을 화면과 성공 메시지에 명시했습니다. 입력값은 LocalStorage나 서버에 저장하지 않습니다.
 
 ## GitHub API 상태
 

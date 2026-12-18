@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18T13:45:13.634Z",
+  "date": "2026-12-18T13:54:50.433Z",
   "base": "http://127.0.0.1:4174/",
   "browser": "159.0.8154.110",
   "results": [
@@ -37,6 +37,10 @@
     },
     {
       "name": "Form required fields, invalid email, input recovery, submit success without request",
+      "status": "PASS"
+    },
+    {
+      "name": "Name format errors and recovery for international names",
       "status": "PASS"
     },
     {
