@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-18T13:31:46.305Z",
+  "base": "http://127.0.0.1:4174/",
+  "browser": "159.0.8154.110",
+  "results": [
+    {
+      "name": "API loading",
+      "status": "PASS"
+    },
+    {
+      "name": "HTML assets, semantic sections, labels and image alt",
+      "status": "PASS"
+    },
+    {
+      "name": "API success cards",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive widths 375, 768, 1024, 1440 without horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile menu toggle, close on link and smooth navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "Scroll 60 header, 300 top button, click returns top",
+      "status": "PASS"
+    },
+    {
+      "name": "Dark theme persists after reload and cached API prevents another request",
+      "status": "PASS"
+    },
+    {
+      "name": "Intersection Observer reveals content",
+      "status": "PASS"
+    },
+    {
+      "name": "Form required fields, invalid email, input recovery, submit success without request",
+      "status": "PASS"
+    },
+    {
+      "name": "API 403 error, retry then empty state",
+      "status": "PASS"
+    },
+    {
+      "name": "API network failure",
+      "status": "PASS"
+    },
+    {
+      "name": "Live GitHub API",
+      "status": "PASS",
+      "cards": 3,
+      "message": " 프로젝트를 불러오는 중입니다."
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS"
+    }
+  ]
+}
