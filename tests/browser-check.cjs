@@ -14,8 +14,16 @@ const fixture = [{ name: 'mission3', description: 'AI 계산 원리를 배우는
   page.on('pageerror', e => errors.push(e.message));
   const check = async (name, action) => { await action(); results.push({name,status:'PASS'}); console.log('PASS',name); };
   try {
-    await page.route('https://api.github.com/**', async route => { await new Promise(r=>setTimeout(r,500)); await route.fulfill({json:fixture}); });
-    await page.goto(base);
+    if (process.env.TEST_URL) {
+      for (let attempt=0;attempt<18;attempt++) {
+        const response=await context.request.get(base);
+        if(response.ok()) break;
+        if(attempt===17) throw new Error(`배포 준비 대기 실패: ${response.status()}`);
+        console.log('Pages build pending',response.status());await page.waitForTimeout(5000);
+      }
+    }
+    await page.route('https://api.github.com/**', async route => { await new Promise(r=>setTimeout(r,1500)); await route.fulfill({json:fixture}); });
+    await page.goto(base,{waitUntil:'domcontentloaded'});
     await check('API loading',async()=>assert.equal(await page.locator('#projects-status').isVisible(),true));
     await page.waitForSelector('.project-card');
     await check('HTML assets, semantic sections, labels and image alt',async()=>{

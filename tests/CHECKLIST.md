@@ -66,13 +66,15 @@
 - [x] 데스크톱 화면 — screenshots/desktop.png
 - [x] 모바일 화면 — screenshots/mobile.png
 - [x] 라이트·다크 — screenshots/desktop.png, dark.png
-- [ ] GitHub Pages 배포 주소에서 기능 재검사 — 배포 후 갱신
-- [ ] 배포 이미지/CSS/JS 경로 확인 — 배포 후 갱신
+- [x] GitHub Pages 배포 주소에서 기능 재검사 — deployed-results.json의 전체 브라우저 검사 PASS
+- [x] 배포 이미지/CSS/JS 경로 확인 — 배포 DOM 이미지 로드, 계산된 스타일 및 이벤트 동작 PASS
 - [x] 로컬 Console 치명적 JS 오류 없음 — pageerror 0개. 오류 주입 테스트의 의도적 네트워크 실패와 구분
+- [x] 배포 Console 치명적 JS 오류 없음 — deployed-results.json의 pageerror 0개
 
 ## 별도 확인 및 제외
 
-- [ ] VS Code Live Server 실제 설치·실행 — 이번 작업은 Python HTTP 서버를 사용함
+- [x] VS Code Live Server 확장 v5.7.10 설치 — CLI 설치 성공 확인, .vscode 설정 준비
+- [ ] VS Code 내부 Live Server 실제 실행 — 이번 브라우저 검증은 Python HTTP 서버를 사용함
 - [ ] 선택 과제 — 기본과제 이후 진행 예정, 현재 완료 표시하지 않음
 - [x] 데스크톱·모바일·다크 스크린샷 파일 확보
 - [x] README와 페이지에서 스크린샷 링크 사용

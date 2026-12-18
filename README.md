@@ -3,7 +3,7 @@
 어린이 극단 활동과 AI를 향한 배움, 이웃에게 사랑을 나누고 싶은 마음을 소개하는 반응형 포트폴리오입니다.
 
 - 저장소: https://github.com/mickey6339/my-portfolio
-- 배포 주소: https://mickey6339.github.io/my-portfolio/ (배포 검증 결과는 아래 테스트 문서에서 확인합니다.)
+- 배포 주소: https://mickey6339.github.io/my-portfolio/ — 실제 배포 주소에서도 기능 재검사를 통과했습니다.
 - GitHub API 사용자: `mickey6339`
 - 기술: HTML5, CSS3, 순수 JavaScript. 프레임워크와 외부 실행 라이브러리를 사용하지 않습니다.
 
@@ -19,7 +19,7 @@
 
 ## 개발 환경과 실행
 
-코드 작성 도구는 VS Code를 사용할 수 있습니다. 폴더를 연 뒤 `index.html`에서 **Open with Live Server**로 실행합니다. 이번 자동 검증은 Python HTTP 서버와 Chrome을 사용했으며 VS Code Live Server 설치·실행을 확인한 것은 아닙니다.
+VS Code와 Live Server 확장 v5.7.10 설치를 확인했습니다. 폴더를 연 뒤 `index.html`에서 **Open with Live Server**로 실행합니다. `.vscode/`에 추천 확장과 로컬 5500번 포트 설정을 준비했습니다. 이번 자동 검증은 Python HTTP 서버와 Chrome을 사용했으며 VS Code 내부에서 Live Server를 실행하는 단계는 아직 확인하지 않았습니다.
 
 ```powershell
 python -m http.server 4174 --bind 127.0.0.1
@@ -93,7 +93,7 @@ Hero는 인사말과 프로젝트 CTA, About은 확정한 자기소개, Skills�
 
 ## 테스트와 문제 해결
 
-실제 항목별 결과는 [제출 체크리스트](tests/CHECKLIST.md), 자동 실행 원시 결과는 [로컬 검사](tests/browser-results.json)에 기록합니다. 375/768/1024/1440px에서 가로 넘침, 메뉴, 테마 저장, 스크롤, Observer, 폼, API 로딩·성공·403·빈 상태·연결 실패를 검사했습니다. API 오류·빈 상태는 테스트용 응답을 주입했고, 실제 API 성공도 별도로 확인했습니다. 이 두 검증을 구분해 기록합니다.
+실제 항목별 결과는 [제출 체크리스트](tests/CHECKLIST.md), 자동 실행 원시 결과는 [로컬 검사](tests/browser-results.json)와 [배포 검사](tests/deployed-results.json)에 기록합니다. 375/768/1024/1440px에서 가로 넘침, 메뉴, 테마 저장, 스크롤, Observer, 폼, API 로딩·성공·403·빈 상태·연결 실패를 검사했습니다. API 오류·빈 상태는 테스트용 응답을 주입했고, 실제 API 성공도 별도로 확인했습니다. 이 두 검증을 구분해 기록합니다.
 
 전체 스크린샷을 찍을 때 아직 스크롤하지 않은 구역은 애니메이션 전이라 보이지 않는 문제가 있었습니다. 실제로 페이지를 끝까지 스크롤해 Observer를 실행한 뒤 맨 위로 돌아와 캡처하도록 수정했습니다. 로컬 서버는 실행 환경의 네트워크 제한으로 처음 연결되지 않아 접속 가능한 서버로 다시 실행했습니다.
 
