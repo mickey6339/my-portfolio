@@ -9,7 +9,7 @@
 - [x] defer 적용 — 브라우저 DOM 검사
 - [x] 시맨틱 태그 사용 — header/nav/main/section/article/footer 검사
 - [x] Hero/About/Skills/Projects/Contact/Footer 존재 — DOM 검사
-- [x] 이미지의 의미 있는 alt — 아바타 설명과 실제 이미지 로드 검사
+- [x] 이미지의 의미 있는 alt — 인물 사진 설명과 실제 이미지 로드 검사
 - [x] 모든 폼 입력과 label 연결 — for/id 매칭 검사
 
 ## CSS 및 반응형

@@ -35,7 +35,7 @@ my-portfolio/
   index.html
   css/style.css
   js/main.js
-  images/eunhee-avatar.png, favicon.svg
+  images/eunhee-portrait.png, favicon.svg
   screenshots/desktop.png, mobile.png, dark.png
   tests/browser-check.cjs, browser-results.json, CHECKLIST.md
   README.md
@@ -43,9 +43,9 @@ my-portfolio/
 
 ## 섹션과 시맨틱 구조
 
-Hero는 인사말과 프로젝트 CTA, About은 확정한 자기소개, Skills는 현재 배우는 기술과 경험, Projects는 실제 GitHub 공개 저장소, Contact는 검증용 문의 폼입니다. Footer에는 저작권과 GitHub 링크를 배치했습니다. 실력 수준이나 경력 수치를 임의로 만들지 않고 학습 중이라는 표현을 사용했습니다. 프로필은 사용자가 선택한 AI 생성 아바타입니다.
+Hero는 인사말과 프로젝트 CTA, About은 확정한 자기소개, Skills는 현재 배우는 기술과 경험, Projects는 실제 GitHub 공개 저장소, Contact는 검증용 문의 폼입니다. Footer에는 저작권과 GitHub 링크를 배치했습니다. 실력 수준이나 경력 수치를 임의로 만들지 않고 학습 중이라는 표현을 사용했습니다. 프로필은 사용자가 제공한 실제 사진을 바탕으로 AI로 밝기와 구도를 다듬고 사용자가 선택한 보정 사진입니다. 상단 로고는 EUNHEE로 표시합니다.
 
-`header`는 페이지 머리말, `nav`는 메뉴, `main`은 주요 내용, `section`은 주제별 구역, `article`은 독립적인 기술·프로젝트 카드, `footer`는 페이지 끝의 정보입니다. 의미에 맞는 태그를 사용하면 구조를 이해하고 보조 기기로 탐색하기 쉽습니다. 이미지의 alt는 아바타의 모습을 설명하며, 폼은 label의 for와 입력 요소의 id를 연결했습니다.
+`header`는 페이지 머리말, `nav`는 메뉴, `main`은 주요 내용, `section`은 주제별 구역, `article`은 독립적인 기술·프로젝트 카드, `footer`는 페이지 끝의 정보입니다. 의미에 맞는 태그를 사용하면 구조를 이해하고 보조 기기로 탐색하기 쉽습니다. 이미지의 alt는 정원에서 촬영한 인물 사진을 설명하며, 폼은 label의 for와 입력 요소의 id를 연결했습니다.
 
 ## CSS와 반응형
 

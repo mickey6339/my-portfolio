@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18T13:31:46.305Z",
+  "date": "2026-12-18T13:45:13.634Z",
   "base": "http://127.0.0.1:4174/",
   "browser": "159.0.8154.110",
   "results": [
@@ -50,7 +50,7 @@
     {
       "name": "Live GitHub API",
       "status": "PASS",
-      "cards": 3,
+      "cards": 4,
       "message": " 프로젝트를 불러오는 중입니다."
     },
     {
