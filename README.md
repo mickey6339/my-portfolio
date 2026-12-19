@@ -38,7 +38,7 @@
 - `js/main.js`: 클릭하면 현재 주소에 `?preview=mobile`을 붙여 iframe에 로드하고 `showModal()`을 호출합니다. iframe은 자체 뷰포트가 있어서 기존 CSS 미디어 쿼리로 모바일 배치가 적용됩니다. 단순히 바깥 div 폭만 줄이는 방식과 다릅니다.
 - 해제 시 `close()`로 dialog를 닫고 iframe src와 스크롤 잠금을 해제합니다. 기본 cancel 이벤트와 iframe 안의 Escape도 처리합니다. 내부 Escape는 같은 출처의 부모에게 postMessage로 알리고 부모는 origin과 source를 검사합니다. 내부 화면은 다시 미리보기를 열 수 없도록 막았습니다.
 
-`tests/preview-check.cjs`로 내부 폭 390px·외부 폭 유지, 햄버거 동작, 해제 버튼, 바깥/안쪽 Esc, 포커스 복귀와 태블릿·데스크톱 가로 넘침을 검사했습니다. [검사 기록](tests/preview-results.json)을 참고합니다.
+`tests/preview-check.cjs`로 내부 폭 390px·외부 폭 유지, 햄버거 동작, 해제 버튼, 바깥/안쪽 Esc, 포커스 복귀와 태블릿·데스크톱 가로 넘침을 검사했습니다. [로컬 검사 기록](tests/preview-results.json)과 [배포 사이트 검사 기록](tests/preview-deployed-results.json)을 참고합니다. 배포 후 사용자 브라우저에서도 버튼을 눌러 실제 미리보기 화면이 열리는 것을 확인했습니다.
 
 VS Code와 Live Server 확장 v5.7.10 설치를 확인했습니다. `.vscode/`에 추천 확장과 로컬 5500번 포트 설정을 준비했습니다. 실제 VS Code 창은 Restricted Mode이며 명령 팔레트에서 Live Server 명령이 나타나지 않았습니다. 따라서 VS Code 내부 Live Server 실행은 미확인으로 남깁니다. 사용자가 프로젝트 신뢰 여부를 직접 판단한 뒤 실행 가능한 상태에서 `index.html`의 **Open with Live Server**를 사용해 확인할 수 있습니다. 이번 자동 검증은 Python HTTP 서버와 실제 배포 주소를 Chrome에서 사용했습니다.
 

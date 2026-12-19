@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-19T06:02:15.470Z",
+  "base": "https://mickey6339.github.io/my-portfolio/",
+  "results": [
+    "390px iframe with unchanged desktop viewport; mobile menu; close button; focus restoration",
+    "Escape in outer dialog closes preview",
+    "Escape inside iframe closes preview via same-origin message",
+    "No overflow at tablet/desktop widths; preview button hidden on mobile"
+  ]
+}
