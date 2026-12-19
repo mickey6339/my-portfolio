@@ -16,6 +16,7 @@
     <nav class="navigation container" aria-label="주 메뉴">
       <a class="brand" href="#hero" aria-label="이은희 홈"><span class="brand-mark">E.</span><span>EUNHEE<small>LEARNING & LOVE</small></span></a>
       <div class="nav-actions">
+        <button class="preview-toggle" id="mobile-preview-toggle" type="button" aria-haspopup="dialog" aria-controls="mobile-preview">모바일 미리보기</button>
         <button class="theme-toggle icon-button" id="theme-toggle" type="button" aria-label="다크 모드 켜기" aria-pressed="false"><span aria-hidden="true" id="theme-icon">☾</span></button>
         <button class="menu-toggle icon-button" id="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
       </div>
@@ -73,5 +74,10 @@
   </main>
   <footer class="site-footer container"><a class="brand footer-brand" href="#hero">이은희 <span>LEE EUNHEE</span></a><p>© <span id="year">2026</span> 이은희. 배움과 사랑의 기록.</p><a href="https://github.com/mickey6339" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
   <button class="back-to-top icon-button" id="back-to-top" type="button" aria-label="페이지 맨 위로 이동" hidden>↑</button>
+  <dialog class="mobile-preview" id="mobile-preview" aria-labelledby="preview-title">
+    <div class="preview-toolbar"><div><strong id="preview-title">모바일 미리보기</strong><span>390px · 창 크기는 그대로, 화면만 모바일로</span></div><button class="button secondary" id="close-mobile-preview" type="button" autofocus>미리보기 해제</button></div>
+    <iframe id="mobile-preview-frame" title="폭 390px의 포트폴리오 모바일 미리보기"></iframe>
+    <p class="preview-help">미리보기 안에서 스크롤하거나 메뉴를 눌러보세요. Esc로도 닫을 수 있습니다.</p>
+  </dialog>
 </body>
 </html>

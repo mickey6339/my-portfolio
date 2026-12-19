@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-19T06:00:40.182Z",
+  "base": "http://127.0.0.1:4174/",
+  "results": [
+    "390px iframe with unchanged desktop viewport; mobile menu; close button; focus restoration",
+    "Escape in outer dialog closes preview",
+    "Escape inside iframe closes preview via same-origin message",
+    "No overflow at tablet/desktop widths; preview button hidden on mobile"
+  ]
+}

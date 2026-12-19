@@ -88,4 +88,5 @@
 - [x] 언어 필터와 타이핑의 상태·타이머·DOM 동작 원리를 README에 코드와 함께 설명
 - [x] 데스크톱·모바일·다크 스크린샷 파일 확보
 - [x] README와 페이지에서 스크린샷 링크 사용
+- [x] 개발자 도구 없는 모바일 미리보기 — 390px iframe, 바깥 창 폭 유지, 메뉴 동작, 해제 버튼·양쪽 Esc·포커스 복귀 검사. tests/preview-results.json 및 screenshots/mobile-preview.png
 - [x] 스크린샷 입력 필드에 개인정보·토큰·비밀번호를 넣지 않음

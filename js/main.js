@@ -197,3 +197,40 @@ form.addEventListener('submit', (event) => {
   if (invalid.length) $(`#${invalid[0]}`).focus();
 });
 $('#year').textContent = String(new Date().getFullYear());
+
+// 페이지를 iframe 안에 390px로 열면 CSS 미디어 쿼리도 실제 작은 뷰포트에 적용됩니다.
+const previewDialog = $('#mobile-preview');
+const previewFrame = $('#mobile-preview-frame');
+const previewToggle = $('#mobile-preview-toggle');
+const isMobilePreview = window.self !== window.top && new URLSearchParams(location.search).get('preview') === 'mobile';
+if (isMobilePreview) {
+  document.documentElement.classList.add('inside-mobile-preview');
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      window.parent.postMessage({ type: 'close-mobile-preview' }, location.origin);
+    }
+  });
+} else {
+  const closePreview = () => {
+    if (!previewDialog.open) return;
+    previewDialog.close();
+    previewFrame.removeAttribute('src');
+    document.documentElement.classList.remove('preview-open');
+    const saved = storageGet('portfolio-theme');
+    if (saved === 'light' || saved === 'dark') { manualTheme = true; state.theme = saved; renderTheme(); }
+    previewToggle.focus({ preventScroll: true });
+  };
+  previewToggle.addEventListener('click', () => {
+    const url = new URL(location.href);
+    url.searchParams.set('preview', 'mobile');
+    previewFrame.src = url.href;
+    previewDialog.showModal();
+    document.documentElement.classList.add('preview-open');
+  });
+  $('#close-mobile-preview').addEventListener('click', closePreview);
+  previewDialog.addEventListener('cancel', (event) => { event.preventDefault(); closePreview(); });
+  window.addEventListener('message', (event) => {
+    if (event.origin === location.origin && event.source === previewFrame.contentWindow && event.data?.type === 'close-mobile-preview') closePreview();
+  });
+}

@@ -15,11 +15,30 @@
 
 [VS Code 개발 화면](screenshots/vscode-development.png) — 실제 프로젝트 폴더, HTML 구조와 CSS/JS 연결, defer를 확인할 수 있습니다. 이 캡처는 코드 작성 환경의 증빙이며 Live Server 실행 증빙은 아닙니다.
 
+[큰 창 안의 모바일 미리보기](screenshots/mobile-preview.png) — 데스크톱 창을 유지한 채 390px 화면을 연 실제 검사 화면입니다.
+
 ![첫 화면 미리보기](screenshots/hero-preview.png)
 
 전체 화면 3장은 위 링크를 눌러 확인할 수 있습니다. README에는 첫 화면만 표시해 긴 스크롤을 줄였습니다.
 
 ## 개발 환경과 실행
+
+### 개발자 도구 없이 모바일 화면 보기
+
+1. 컴퓨터에서 배포 사이트를 열고 상단의 **모바일 미리보기** 버튼을 누릅니다. 버튼은 768px 이상에서 표시됩니다.
+2. 큰 창 안에 내부 폭 390px의 모바일 화면이 열립니다. 미리보기 안에서 별도로 스크롤하거나 햄버거 메뉴·테마·폼을 사용할 수 있습니다.
+3. **미리보기 해제** 또는 **Esc**를 누르면 원래 화면으로 돌아옵니다. 미리보기 안에 포커스가 있어도 Esc가 동작하며, 닫으면 열기 버튼으로 포커스가 돌아옵니다.
+
+이 기능은 모바일 크기의 반응형 배치를 보는 도구입니다. 실제 휴대폰 하드웨어·터치·네트워크를 재현하는 것은 아니며 창이 좁으면 사용 가능한 폭에 맞춥니다.
+
+### HTML·CSS·JavaScript에 직접 추가한 방법
+
+- `index.html`: 상단에 `#mobile-preview-toggle` 버튼, 본문 끝에 `<dialog id="mobile-preview">`와 제목·해제 버튼·iframe을 추가했습니다.
+- `css/style.css`: dialog 배경과 툴바를 꾸미고 iframe에 폭 390px과 창 높이에 맞는 높이를 지정했습니다. `html.preview-open`은 바깥 페이지 스크롤을 막습니다. 작은 화면과 내부 미리보기에서는 열기 버튼을 숨깁니다.
+- `js/main.js`: 클릭하면 현재 주소에 `?preview=mobile`을 붙여 iframe에 로드하고 `showModal()`을 호출합니다. iframe은 자체 뷰포트가 있어서 기존 CSS 미디어 쿼리로 모바일 배치가 적용됩니다. 단순히 바깥 div 폭만 줄이는 방식과 다릅니다.
+- 해제 시 `close()`로 dialog를 닫고 iframe src와 스크롤 잠금을 해제합니다. 기본 cancel 이벤트와 iframe 안의 Escape도 처리합니다. 내부 Escape는 같은 출처의 부모에게 postMessage로 알리고 부모는 origin과 source를 검사합니다. 내부 화면은 다시 미리보기를 열 수 없도록 막았습니다.
+
+`tests/preview-check.cjs`로 내부 폭 390px·외부 폭 유지, 햄버거 동작, 해제 버튼, 바깥/안쪽 Esc, 포커스 복귀와 태블릿·데스크톱 가로 넘침을 검사했습니다. [검사 기록](tests/preview-results.json)을 참고합니다.
 
 VS Code와 Live Server 확장 v5.7.10 설치를 확인했습니다. `.vscode/`에 추천 확장과 로컬 5500번 포트 설정을 준비했습니다. 실제 VS Code 창은 Restricted Mode이며 명령 팔레트에서 Live Server 명령이 나타나지 않았습니다. 따라서 VS Code 내부 Live Server 실행은 미확인으로 남깁니다. 사용자가 프로젝트 신뢰 여부를 직접 판단한 뒤 실행 가능한 상태에서 `index.html`의 **Open with Live Server**를 사용해 확인할 수 있습니다. 이번 자동 검증은 Python HTTP 서버와 실제 배포 주소를 Chrome에서 사용했습니다.
 
